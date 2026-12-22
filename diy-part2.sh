@@ -24,6 +24,12 @@
 #!/bin/bash
 set -e
 
+# 删除 ImmortalWrt 自带的旧版 LuCI Fullcone 界面补丁
+rm -f feeds/luci/applications/luci-app-firewall/patches/*nft-fullcone*.patch
+rm -f feeds/luci/applications/luci-app-firewall/patches/*fullcone6*.patch
+
+# ... 后续再执行你原有的 SONiC Fullcone 注入命令 ...
+
 echo "=== 步骤1: 移除 ImmortalWrt 自带的旧版 fullcone 补丁 ==="
 rm -f package/network/config/firewall4/patches/*fullcone*.patch
 rm -f package/network/config/firewall/patches/*fullcone*.patch
