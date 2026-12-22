@@ -19,5 +19,21 @@
 # Modify hostname
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
 # 注入 SONIC FULLCONE (Fullcone NAT) 补丁与 LuCI 界面
+# rm -f package/network/config/firewall4/patches/*fullcone*.patch
+# curl -fsSL https://raw.githubusercontent.com/mufeng05/openwrt-sonic-fullcone/master/add_sonic_fullcone.sh | bash
+#!/bin/bash
+set -e
+
+echo "=== 步骤1: 移除 ImmortalWrt 自带的旧版 fullcone 补丁 ==="
 rm -f package/network/config/firewall4/patches/*fullcone*.patch
-curl -fsSL https://raw.githubusercontent.com/mufeng05/openwrt-sonic-fullcone/master/add_sonic_fullcone.sh | bash
+rm -f package/network/config/firewall/patches/*fullcone*.patch
+
+echo "=== 步骤2: 解除 Makefile 中的 fullcone 内核依赖 ==="
+sed -i '/fullconenat/d' package/network/config/firewall4/Makefile
+sed -i '/fullconenat/d' package/network/config/firewall/Makefile
+
+echo "=== 步骤3: 注入 SONiC Fullcone 补丁 ==="
+curl -fsSL https://raw.githubusercontent.com/mufeng05/openwrt-sonic-fullcone/master/add_sonic_fullcone.sh -o /tmp/add_sonic_fullcone.sh
+bash /tmp/add_sonic_fullcone.sh
+
+echo "=== SONiC Fullcone 注入完成 ==="
