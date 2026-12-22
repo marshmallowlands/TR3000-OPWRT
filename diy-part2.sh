@@ -19,5 +19,5 @@
 # Modify hostname
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
 # 注入 SONIC FULLCONE (Fullcone NAT) 补丁与 LuCI 界面
-echo "Injecting SONiC Fullcone NAT..."
+rm -f package/network/config/firewall4/patches/*fullcone*.patch
 curl -fsSL https://raw.githubusercontent.com/mufeng05/openwrt-sonic-fullcone/master/add_sonic_fullcone.sh | bash
