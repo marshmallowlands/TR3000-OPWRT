@@ -92,8 +92,9 @@ jobs:
         cd openwrt
         VERMAGIC="43cbcde0affaaf16309bb4ab09799e9a"
         grep -rn "\.vermagic" include/ | head -n 20
-        sed -i 's|echo "\$\$(cat \$(LINUX_DIR)/\.config | \$(MKHASH) md5)" > \$@|echo "'"$VERMAGIC"'" > $@|' include/kernel-build.mk
-
+        sed -i "s#grep '=\[ym\]' \$(LINUX_DIR)/.config.set | LC_ALL=C sort | \$(MKHASH) md5 > \$(LINUX_DIR)/.vermagic#echo \"$VERMAGIC\" > \$(LINUX_DIR)/.vermagic#" include/kernel-defaults.mk
+        grep -n "vermagic" include/kernel-defaults.mk
+    
     - name: Compile the firmware
       id: compile
       run: |
