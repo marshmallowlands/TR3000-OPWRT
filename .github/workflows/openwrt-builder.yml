@@ -17,8 +17,8 @@ on:
   workflow_dispatch:
 
 env:
-  REPO_URL: https://github.com/immortalwrt/immortalwrt
-  REPO_BRANCH: v24.10.7
+  REPO_URL: https://github.com/openwrt/openwrt
+  REPO_BRANCH: v24.10.8
   FEEDS_CONF: feeds.conf.default
   CONFIG_FILE: .config
   DIY_P1_SH: diy-part1.sh
@@ -86,6 +86,13 @@ jobs:
         make download -j8
         find dl -size -1024c -exec ls -l {} \;
         find dl -size -1024c -exec rm -f {} \;
+        
+    - name: Patch vermagic
+      run: |
+        cd openwrt
+        VERMAGIC="43cbcde0affaaf16309bb4ab09799e9a"
+        grep -rn "\.vermagic" include/ | head -n 20
+        sed -i 's|echo "\$\$(cat \$(LINUX_DIR)/\.config | \$(MKHASH) md5)" > \$@|echo "'"$VERMAGIC"'" > $@|' include/kernel-build.mk
 
     - name: Compile the firmware
       id: compile
